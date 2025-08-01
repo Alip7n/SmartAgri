@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartAgri Analysis</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>SmartAgri Analysis</h1>
+    <form id="data-form">
+      <div class="field-group">
+        <label>Soil Moisture (%)<input type="number" id="moisture" required></label>
+        <label>Temperature (°C)<input type="number" id="temperature" required></label>
+        <label>pH Level<input type="number" step="0.1" id="ph" required></label>
+        <label>Sunlight Hours (h)<input type="number" step="0.1" id="sunlight" required></label>
+        <label>Current Crop<input type="text" id="crop" required></label>
+      </div>
+      <div id="drop-zone" class="drop-zone">
+        <p>Drag & drop an image here, or click to select</p>
+        <input type="file" id="image" accept="image/*">
+      </div>
+      <button type="submit">Analyze</button>
+    </form>
+    <div id="result" class="result"></div>
+    <a href="index.html" class="back-link">&larr; Back to Home</a>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

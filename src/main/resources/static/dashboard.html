@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📱 SmartAgri Dashboard</title>
+  <style>
+    /* Reset & base */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1rem;
+    }
+    .dashboard {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      overflow: hidden;
+    }
+    .header {
+      background: #4caf50;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.25rem;
+    }
+    .section {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; row-gap: 0.75rem; align-items: center; }
+    .stats .label { font-weight: bold; }
+    .stats .value { text-align: right; }
+
+    .footer {
+      padding: 1rem;
+      text-align: center;
+      background: #fafafa;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <div class="header">📱 SmartAgri Dashboard</div>
+
+    <div class="section stats">
+      <div class="label">Bodenfeuchte:</div>
+      <div class="value">🌧️ <span id="moisture">--</span> %</div>
+
+      <div class="label">Temperatur:</div>
+      <div class="value">🌡️ <span id="temperature">--</span> °C</div>
+    </div>
+
+    <!-- Empfehlungsteil entfernt -->
+
+    <div class="footer">📢 „<span id="rec-quote">--</span>“</div>
+  </div>
+
+  <script>
+    async function loadLatest() {
+      try {
+        const res = await fetch('/history');
+        const data = await res.json();
+        if (!data.length) return;
+        const latest = data[data.length - 1];
+        document.getElementById('moisture').textContent = latest.moisture;
+        document.getElementById('temperature').textContent = latest.temperature;
+        document.getElementById('rec-quote').textContent = latest.recommendation;
+      } catch (err) {
+        console.error('Fehler beim Laden der Daten:', err);
+      }
+    }
+    window.onload = loadLatest;
+  </script>
+</body>
+</html>
